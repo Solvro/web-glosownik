@@ -1,1 +1,4 @@
 * @Solvro/glosownik-tl-frontend
+
+# don't require reviews for dependabot prs
+pnpm-lock.yaml
