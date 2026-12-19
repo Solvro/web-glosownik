@@ -1,4 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
+import { createFileRoute } from "@tanstack/react-router";
+
+export const Route = createFileRoute("/")({
+  component: HomePage,
+});
 
 interface Vote {
   id: number;
@@ -44,7 +49,7 @@ function Example() {
   );
 }
 
-export function App() {
+function HomePage() {
   return (
     <main>
       <h1 className="text-3xl font-bold">Głosownik</h1>
