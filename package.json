@@ -11,7 +11,7 @@
     "lint": "eslint . --max-warnings=0",
     "prepare": "husky || true",
     "preview": "vite preview",
-    "types:check": "tsc --noEmit"
+    "types:check": "tsc -b"
   },
   "lint-staged": {
     "*": "prettier -w --ignore-unknown"
