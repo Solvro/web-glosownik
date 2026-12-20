@@ -1,5 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useRouter } from "@tanstack/react-router";
 import * as z from "zod";
+
+import { Button } from "@/components/ui/button.tsx";
 
 function isInternalRedirect(value: string) {
   if (!value.startsWith("/") || value.startsWith("//")) {
@@ -27,9 +29,26 @@ const loginSearchSchema = z.object({
 
 export const Route = createFileRoute("/login")({
   validateSearch: loginSearchSchema,
-  component: RouteComponent,
+  component: LoginPage,
 });
 
-function RouteComponent() {
-  return <div>Hello /login!</div>;
+function LoginPage() {
+  const router = useRouter();
+  const { redirect = "/dashboard" } = Route.useSearch();
+
+  const handleSuccess = async () => {
+    await router.invalidate();
+    router.history.replace(redirect);
+  };
+
+  return (
+    <Button
+      type="button"
+      onClick={() => {
+        void handleSuccess();
+      }}
+    >
+      Test przekierowania
+    </Button>
+  );
 }
