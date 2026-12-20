@@ -21,5 +21,8 @@ export const Route = createFileRoute("/_protected")({
 
     return { session };
   },
+  pendingComponent: () => <div>Loading...</div>,
+  pendingMs: 0,
+  pendingMinMs: 0,
   component: Outlet,
 });
