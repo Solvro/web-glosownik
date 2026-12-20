@@ -1,7 +1,9 @@
-import { createFileRoute, useRouter } from "@tanstack/react-router";
+import { createFileRoute, redirect, useRouter } from "@tanstack/react-router";
 import * as z from "zod";
 
+import { Loading } from "@/components/loading.tsx";
 import { Button } from "@/components/ui/button.tsx";
+import { getRouteSession } from "@/lib/auth-client.ts";
 
 function isInternalRedirect(value: string) {
   if (!value.startsWith("/") || value.startsWith("//")) {
@@ -29,25 +31,32 @@ const loginSearchSchema = z.object({
 
 export const Route = createFileRoute("/login")({
   validateSearch: loginSearchSchema,
+  beforeLoad: async ({ search }) => {
+    const session = await getRouteSession("login");
+
+    if (session !== null) {
+      return redirect({
+        href: search.redirect ?? "/dashboard",
+        replace: true,
+      });
+    }
+  },
+  pendingComponent: Loading,
+  pendingMs: 0,
+  pendingMinMs: 0,
   component: LoginPage,
 });
 
 function LoginPage() {
   const router = useRouter();
-  const { redirect = "/dashboard" } = Route.useSearch();
+  const { redirect: redirectTo = "/dashboard" } = Route.useSearch();
 
-  const handleSuccess = async () => {
-    await router.invalidate();
-    router.history.replace(redirect);
+  const handleSuccess = () => {
+    router.history.replace(redirectTo);
   };
 
   return (
-    <Button
-      type="button"
-      onClick={() => {
-        void handleSuccess();
-      }}
-    >
+    <Button type="button" onClick={handleSuccess}>
       Test przekierowania
     </Button>
   );
