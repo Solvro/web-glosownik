@@ -2,11 +2,11 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 
 import { Loading } from "@/components/loading.tsx";
 import { ProtectedLayout } from "@/components/protected-layout.tsx";
-import { authClient } from "@/lib/auth-client.ts";
+import { refreshSession } from "@/lib/auth-client.ts";
 
 export const Route = createFileRoute("/_protected")({
   beforeLoad: async ({ location }) => {
-    const { data: session, error } = await authClient.getSession();
+    const { data: session, error } = await refreshSession();
 
     if (error !== null && error.status !== 401) {
       throw new Error("Nie udało się sprawdzić sesji.", {

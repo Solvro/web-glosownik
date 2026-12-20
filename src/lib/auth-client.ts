@@ -1,4 +1,5 @@
 import { inferAdditionalFields } from "better-auth/client/plugins";
+import type { Atom } from "better-auth/react";
 import { createAuthClient } from "better-auth/react";
 
 import { env } from "@/env.ts";
@@ -24,3 +25,11 @@ export const authClient = createAuthClient({
     }),
   ],
 });
+
+const sessionStore: Atom<ReturnType<typeof authClient.useSession>> =
+  authClient.$store.atoms.session;
+
+export async function refreshSession() {
+  await sessionStore.get().refetch();
+  return sessionStore.get();
+}
